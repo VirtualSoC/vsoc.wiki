@@ -1,6 +1,8 @@
-### 1. [Build vSoC](Build-vSoC)
+### 1. [Wiki Home](Home)
 
-### 2. [Reproducing Results](Reproducing-Results)
+### 2. [Build vSoC](Build-vSoC)
+
+### 3. [Reproducing Results](Reproducing-Results)
 
 * [Hardware Setup](Hardware-Setup)
 * [Other Emulators Used](Other-Emulators)
