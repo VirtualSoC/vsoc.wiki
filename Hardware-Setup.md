@@ -1,4 +1,3 @@
-# Experimental Setup
 
 The evaluation in the vSoC paper tests the extreme performance of the various virtual devices in a mobile system. Therefore, the results are heavily related to your host machine's hardware configurations. In our paper, we use a high-end and a middle-end PC for evaluation. Their configurations are as follows.
 

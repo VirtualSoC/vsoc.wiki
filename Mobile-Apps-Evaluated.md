@@ -1,6 +1,4 @@
 
-# Mobile Apps Evaluated
-
 Since vSoC focus on the usage of shared memory
 among mobile SoC devices, we choose five types (10 apps each) of emerging apps that involve frequent processing between SoC devices. For each category, we choose the top-10 apps from Google Play (as of Mar. 2024) listed below.
 

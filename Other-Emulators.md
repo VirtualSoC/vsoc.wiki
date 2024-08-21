@@ -1,4 +1,3 @@
-# Other emulators
 
 Besides vSoC, our paper also evaluates five other mainstream mobile emulators, including Google Android Emulator, QEMU-KVM, LDPlayer, Trinity and Bluestacks.
 

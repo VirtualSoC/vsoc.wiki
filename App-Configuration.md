@@ -1,4 +1,3 @@
-# App Configuration
 
 We carefully control the runtime workloads of the apps. To replicate the evaluation, you need to configure the resources and settings for the following apps.
 

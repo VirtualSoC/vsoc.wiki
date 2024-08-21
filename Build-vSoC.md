@@ -1,4 +1,3 @@
-# Building vSoC
 
 vSoC can run on Windows and (experimentally) macOS.
 
