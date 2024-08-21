@@ -59,7 +59,7 @@ To measure motion-to-photon latency, we use a high-speed camera to record videos
 
 Note: considering that professional high-speed cameras can be expensive, you can use the slow motion mode of smartphone cameras for a rough measurement. High-end smartphones can provide a capture frame rate of 480 FPS, and from our experience, they typically incur <20 *ms* of error.
 
-To ease recognition of user actions, for camera and AR apps, we use flashlights to produce sudden luminance changes on camera streams. For livestream apps, we flash the screen contents of the emulators using the built-in developer tools of Android. More concretely, please enable developer options following the [official Android guide](https://developer.android.com/studio/debug/dev-options#enable), scroll down the option list and find `Window animation scale`, `Transition animation scale, and Animator duration scale`. Set all the three options to `off`, and every UI change of the Android system will be sudden and easy to recognize.
+To ease recognition of user actions, for camera and AR apps, we use flashlights to produce sudden luminance changes on camera streams. For livestream apps, we flash the screen contents of the emulators using the built-in developer tools of Android. More concretely, please enable developer options following the [official Android guide](https://developer.android.com/studio/debug/dev-options#enable), scroll down the option list and find `Window animation scale`, `Transition animation scale`, and `Animator duration scale`. Set all the three options to `off`, and every UI change of the Android system will be sudden and easy to recognize.
 
 ![](assets/eval_dev_tools.png)
 

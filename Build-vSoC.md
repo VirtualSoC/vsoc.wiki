@@ -1,5 +1,5 @@
 
-vSoC can run on Windows and (experimentally) macOS.
+vSoC can run on Windows and (experimentally) macOS. The following instructions have been tested on Windows 10/11 and macOS Ventura.
 
 ## Windows
 
