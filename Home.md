@@ -1,4 +1,4 @@
-Welcome to vSoC Wiki!
+## Welcome to vSoC Wiki!
 
 Currently, the vSoC wiki includes build instructions and guides to reproduce our results in the SOSP'24 paper.  
 
@@ -8,4 +8,4 @@ If you want to start reproducing the results, please go to the [Reproducing Resu
 
 ---
 
-Hope You'll Enjoy vSoC!
+## Hope You'll Enjoy vSoC!
