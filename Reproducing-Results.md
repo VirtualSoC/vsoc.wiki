@@ -57,10 +57,14 @@ The FPS will be printed on the terminal in red. Note that the `time` field in th
 
 To measure motion-to-photon latency, we use a high-speed camera to record videos of user interactions with the apps with a frame rate of 2000 FPS at Full-HD. We position the camera at the side of the device screen, so that both user actions and the computer screen can be clearly observed.
 
-Note: considering that professional high-speed cameras can be expensive, you can use the slow motion mode of smartphone cameras for a rough measurement. High-end smartphones can provide a capture frame rate of 480 FPS, and from our experience, they typically incur <20 *ms* of error.
+Note: considering that professional high-speed cameras can be expensive, you can use the slow motion mode of smartphone cameras for a rough measurement. High-end smartphones can provide a capture frame rate of 480 FPS, and from our experience, they typically incur <20 ms of error.
 
 To ease recognition of user actions, for camera and AR apps, we use flashlights to produce sudden luminance changes on camera streams. For livestream apps, we flash the screen contents of the emulators using the built-in developer tools of Android. More concretely, please enable developer options following the [official Android guide](https://developer.android.com/studio/debug/dev-options#enable), scroll down the option list and find `Window animation scale`, `Transition animation scale`, and `Animator duration scale`. Set all the three options to `off`, and every UI change of the Android system will be sudden and easy to recognize.
 
 ![](assets/eval_dev_tools.png)
 
-For the recorded videos, we examine each frame to recognize the timestamp when the user action happens, as well as the timestamp when the corresponding response of the action manifests. In this way, the motion-to-photon latency can be calculated as the time delta of the two timestamps, with a negligible error of up to two frames (1.0 ms) introduced by the camera.
+For the recorded videos, we examine the frames to recognize the timestamp when the user action happens, as well as the timestamp when the corresponding response of the action manifests. We use `Adobe Premiere Pro 2024` for frame examination, but any video player/editor that supports frame-by-frame playback (e.g., `Potplayer`) should work fine.
+
+Take latency measurement of a typical camera app for example. Suppose that the user turns on the flashlight at frame `X`, and the action is reflected in the emulator screen at frame `Y`. Then the latency of the camera app is `latency = (Y - X) / 2000 (s) = (Y - X) / 2 (ms)` (substitute `2000` with the frame rate of your camera).
+
+In this way, the motion-to-photon latency can be calculated, with a negligible error of up to two frames (`error = 2 / 2000 (s) = 2 (ms)`) introduced by the camera.
