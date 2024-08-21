@@ -1,7 +1,11 @@
 
 This document guides you to reproduce the experimental results in our paper.
 
-## 1. Emulator Configuration
+### 1. Emulator Configuration
+
+### Hardware Setup
+
+As noted in the artifact claim, please check your hardware setup [here](https://github.com/VirtualSoC/vsoc/wiki/setup).
 
 ### vSoC configuration
 
