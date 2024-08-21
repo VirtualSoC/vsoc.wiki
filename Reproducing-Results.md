@@ -40,24 +40,26 @@ Note: if you do not see anything in the dropdown widgets, please make sure that 
 FPS measurement of livestream apps is a little different, because the frame rate of the livestream video feed is different from the FPS of the app.
 When measuring app FPS, we only take the frame rate of the *foreground* app window into account. When livestream apps stream in the *background*, it has no foreground window (so the FPS is 0), but the video stream is still continuously feed to the RTMP server.
 
-We measure the FPS of the video feed by using an [instrumented version](https://github.com/VirtualSoC/FFmpeg) of `ffmpeg` to play the stream and record the number of frames played. You can download the prebuilt binary [here](todo) for windows and [here](todo) for Linux, on the server machine.
+We measure the FPS of the video feed by using an [instrumented version](https://github.com/VirtualSoC/FFmpeg) of `ffmpeg` to play the stream and record the number of frames played. You can download the prebuilt binary [here](https://github.com/VirtualSoC/FFmpeg/releases/download/perf-release/ffplay_win_amd64.zip) for windows or [here](https://github.com/VirtualSoC/FFmpeg/releases/download/perf-release/ffplay_linux_amd64.zip) for Linux, on the server machine. Unpack the zip, and you will find the `ffplay` executable in the `ffplay` directory.
 
 When the livestream server is running and the app is streaming, you can use the following command to start recording FPS.
 
 ```bash
-ffplay.exe -f live_flv -fast -x 1280 -y 720 -fflags nobuffer -flags low_delay -strict experimental -vf "setpts=N/60/TB" -af "asetpts=N/60/TB" -noframedrop -i "rtmp://localhost:1935/live/123" 
+./ffplay/ffplay -f live_flv -fast -x 1280 -y 720 -fflags nobuffer -flags low_delay -strict experimental -vf "setpts=N/60/TB" -af "asetpts=N/60/TB" -noframedrop -i "rtmp://localhost:1935/live/123" 
 # 123 is the stream key. make sure that it matches the stream key you configure in the app.
 ```
 
+The FPS will be printed on the terminal in red. Note that the `time` field in the log is relative time (used by `ffplay` internally).
+
+![](assets/eval_livestream_ffmpeg.png)
+
 #### Latency measurement
 
-To measure motion-to-photon latency, we use a high-speed camera to record videos of user interactions with the apps with a frame rate of 2000 FPS at Full-HD. We position the camera at the side of the device screen, so that both user actions and the computer screen can be clearly observed. The following figure demonstrates the measurement setup.
-
-![](todo)
+To measure motion-to-photon latency, we use a high-speed camera to record videos of user interactions with the apps with a frame rate of 2000 FPS at Full-HD. We position the camera at the side of the device screen, so that both user actions and the computer screen can be clearly observed.
 
 Note: considering that professional high-speed cameras can be expensive, you can use the slow motion mode of smartphone cameras for a rough measurement. High-end smartphones can provide a capture frame rate of 480 FPS, and from our experience, they typically incur <20 *ms* of error.
 
-To ease recognition of user actions, for camera and AR apps, we use flashlights to produce sudden luminance changes on camera streams. For livestream apps, we flash the screen contents of the emulators using the built-in developer tools of Android. More concretely, we turn off all Android animations, so every UI change of the Android system will be sudden and easier to recognize.
+To ease recognition of user actions, for camera and AR apps, we use flashlights to produce sudden luminance changes on camera streams. For livestream apps, we flash the screen contents of the emulators using the built-in developer tools of Android. More concretely, please enable developer options following the [official Android guide](https://developer.android.com/studio/debug/dev-options#enable), scroll down the option list and find `Window animation scale`, `Transition animation scale, and Animator duration scale`. Set all the three options to `off`, and every UI change of the Android system will be sudden and easy to recognize.
 
 ![](assets/eval_dev_tools.png)
 
