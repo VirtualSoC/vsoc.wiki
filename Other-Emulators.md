@@ -1,7 +1,7 @@
 
 Besides vSoC, our paper also evaluates five other mainstream mobile emulators, including Google Android Emulator, QEMU-KVM, LDPlayer, Trinity and Bluestacks.
 
-If you want to repeat the experiments on the other emulators and compare the results, you need to install the five emulators and configure them as well. If not, please continue to [Running the Apps](evaluation.md#2-running-the-apps).
+If you want to repeat the experiments on the other emulators and compare the results, you need to install the five emulators and configure them as well. If not, please continue to [Reproducing Results (Sec. 2)](Reproducing-Results#2-running-the-apps).
 
 ## Google Android Emulator (GAE)
 

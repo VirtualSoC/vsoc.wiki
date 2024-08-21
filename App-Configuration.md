@@ -11,7 +11,7 @@ For UHD video apps, please play videos with `uhd_` prefix; for 360 videos, pleas
 
 For similar reasons, livestream apps also need to stream to a local network. Therefore, we need to first set up a livestream server app, which is responsible for receiving and displaying the live video feed. We use `nginx`, a popular web server, as the livestream server app. We use `RTMP` as the livestream protocol, as it is universally supported by livestream platforms.
 
-To prevent the server app from influencing evaluation results, it is hosted in a dedicated machine connected to the evaluation PC via ethernet (see [here](setup.md#livestream-server) for hardware configuration). Please configure the server app as follows.
+To prevent the server app from influencing evaluation results, it is hosted in a dedicated machine connected to the evaluation PC via ethernet (see [here](Hardware-Setup#livestream-server) for hardware configuration). Please configure the server app as follows.
 
 * **Windows.** Download the prebuilt `nginx` binary with RTMP support [here](https://github.com/illuspas/nginx-rtmp-win32/archive/refs/heads/dev.zip). Unzip the file and click on `nginx.exe` to start the server. You can verify that the server is running by opening `http://localhost:8080` in your browser.
 
