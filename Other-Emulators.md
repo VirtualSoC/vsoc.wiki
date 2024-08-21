@@ -11,7 +11,7 @@ Google has provided a detailed guide on installing and running GAE, please refer
 
 #### Configuration
 
-When creating a virtual device on GAE (see the official [guide](https://developer.android.com/studio/run/managing-avds)), we recommend you choose the Android 13 image, which is the most widely-deployed Android version at the time of evaluation. You should configure the hardware profile (click `Show advanced settings` on the hardware profile configuration page) to a 8-core CPU, 8-GB memory, 32-GB storage, and 3840×2160 display.
+When creating a virtual device on GAE (see the [official guide](https://developer.android.com/studio/run/managing-avds)), we recommend you choose the Android 13 image, which is the most widely-deployed Android version at the time of evaluation. You should configure the hardware profile (click `Show advanced settings` on the hardware profile configuration page) to a 8-core CPU, 8-GB memory, 32-GB storage, and 3840×2160 display.
 
 #### ADB Connection
 

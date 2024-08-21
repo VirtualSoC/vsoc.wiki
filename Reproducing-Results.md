@@ -5,7 +5,7 @@ This document guides you to reproduce the experimental results in our paper.
 
 ### Hardware Setup
 
-As noted in the artifact claim, please check your hardware setup [here](https://github.com/VirtualSoC/vsoc/wiki/Hardware-Setup).
+As noted in the artifact claim, please check your hardware setup in the [Hardware Setup](https://github.com/VirtualSoC/vsoc/wiki/Hardware-Setup) page.
 
 ### vSoC configuration
 
@@ -13,15 +13,15 @@ If you followed the artifact README to run vSoC, the emulator is already configu
 
 More concretely, vSoC is configured with a 8-core virtual CPU, 8 GB memory, 32 GB storage and a UHD (3840×2160) display. We changed the device model of vSoC to a Samsung Galaxy model to avoid emulator detection, so some mobile apps may report vSoC as a Samsung Galaxy phone.
 
-In our paper, we run the evaluations on five other mainstream emulators to compare their performance with vSoC. If you want to do it as well, please follow [this guide](Other-Emulators) to install the emulators.
+In our paper, we run the evaluations on five other mainstream emulators to compare their performance with vSoC. If you want to do it as well, please follow the guide in the [Other Emulators](Other-Emulators) page to install the emulators.
 
 ### 2. Running the Apps
 
-A total of 50 emerging apps are involved in the evaluation. The complete list of apps is provided [here](Mobile-Apps-Evaluated).
+A total of 50 emerging apps are involved in the evaluation. The complete list of apps is provided in the [Mobile Apps Evaluated](Mobile-Apps-Evaluated) page.
 
 Most apps can be downloaded from the Google Play store bundled with the emulators. In some rare cases, apps might not show up in Google Play. You can instead use [Apkpure](https://apkpure.com/) to download the `.apk` package of the app, and install it via adb: `adb install SOME_PACKAGE_NAME.apk`.
 
-We carefully control the runtime workloads of the apps. If you want to fully replicate the configurations that we use during evaluation, you can follow [this guide](App-Configuration).
+We carefully control the runtime workloads of the apps. If you want to fully replicate the configurations that we use during evaluation, you can follow the guide in the [App Configuration](App-Configuration) page.
 
 ### 3. Measurement Setup
 
@@ -63,8 +63,8 @@ To ease recognition of user actions, for camera and AR apps, we use flashlights 
 
 ![](assets/eval_dev_tools.png)
 
-For the recorded videos, we examine the frames to recognize the timestamp when the user action happens, as well as the timestamp when the corresponding response of the action manifests. We use `Adobe Premiere Pro 2024` for frame examination, but any video player/editor that supports frame-by-frame playback (e.g., `Potplayer`) should work fine.
+For the recorded videos, we examine the frames to recognize the timestamp when the user action happens, as well as the timestamp when the corresponding response of the action manifests. We use `Adobe Premiere Pro 2024` for frame examination, but any video player/editor that supports frame-by-frame playback (e.g., `Potplayer` and `VLC`) should work fine.
 
 Take latency measurement of a typical camera app for example. Suppose that the user turns on the flashlight at frame `X`, and the action is reflected in the emulator screen at frame `Y`. Then the latency of the camera app is `latency = (Y - X) / 2000 (s) = (Y - X) / 2 (ms)` (substitute `2000` with the frame rate of your camera).
 
-In this way, the motion-to-photon latency can be calculated, with a negligible error of up to two frames (`error = 2 / 2000 (s) = 2 (ms)`) introduced by the camera.
+In this way, the motion-to-photon latency can be calculated, with a negligible error of up to two frames (`error = 2 / 2000 (s) = 1 (ms)`) introduced by the camera.
