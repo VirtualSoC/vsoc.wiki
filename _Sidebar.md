@@ -6,5 +6,6 @@
 
 * [Hardware Setup](Hardware-Setup)
 * [Other Emulators Used](Other-Emulators)
-* [List of Apps Used](App)
+* [Mobile Apps Evaluated](Mobile-Apps-Evaluated)
 * [App Configuration](App-Configuration)
+* 
