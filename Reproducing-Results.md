@@ -33,6 +33,8 @@ FPS measurement of the apps (except livestream apps) are done with [AndroidPerf]
 
 To use the tool, please download it [here](https://github.com/andylin-hao/AndroidPerf/releases/download/AndroidPerf-Release/AndroidPerf_Win.zip) and unzip it. Click `AndroidPerf.exe` to start the profiler. As shown in the figure below, please select the emulator in the first dropdown widget, and select the target app in the second dropdown widget. Click `Start` at the bottom to begin measuring.
 
+Additionally, to facilitate data collection and plotting, we made some modifications to AndroidPerf at [AndroidPerfWithLog](https://github.com/VirtualSoC/AndroidPerf), and provided its binary file [here](https://github.com/VirtualSoC/AndroidPerf/releases/download/v0.1/AndroidPerfWithLog.zip) . The usage of `AndroidPerfWithLog.exe` is the same as `AndroidPerf.exe`. Be sure to click the end button after completing the test. After clicking the end button, the program will generate a `xxxperf.txt` file corresponding to the test package name in the directory where it is running, which contains the FPS information recorded during the test.
+
 Note: if you do not see anything in the dropdown widgets, please make sure that you have connected to the emulator through adb. You can check your connection with `adb devices`. If still nothing shows up, kill your adb server (`adb kill-server`) and retry.
 
 ![](assets/eval_fps.png)
