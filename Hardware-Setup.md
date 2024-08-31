@@ -23,9 +23,11 @@ The evaluation in the vSoC paper tests the extreme performance of the various vi
 
 **Note 3**: the benchmark results are subject to your machine's current state. If your PC is overheating, or is concurrently performing other computationally intensive tasks, the results may be lower than you expect.
 
-The above setup allows you to reproduce 40 of the 50 apps we evaluate. Further, if you want to reproduce our results for the remaining 10 livestream apps in our evaluation, you are recommended to set up an additional Linux or Windows x64 computer as the livestream server. The configuration we use is listed below.
+**Note 4**: If you want to reproduce the experiments on QEMU-KVM, you might need to set up Windows 11 and Linux dual-boot, or reinstall a Linux distribution on your computer, which can potentially wipe personal data.
 
 #### Livestream Server Machine
+
+The above setup allows you to reproduce 40 of the 50 apps we evaluate. Further, if you want to reproduce our results for the remaining 10 livestream apps in our evaluation, you are recommended to set up an additional Linux or Windows x64 computer as the livestream server. The configuration we use is listed below.
 
 * CPU: 6-core Intel i7-8700K CPU @ 3.7 GHz
 * Memory: 32 GB RAM (DDR4 3200 MHz)
