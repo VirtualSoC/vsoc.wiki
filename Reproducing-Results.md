@@ -77,8 +77,6 @@ In this way, the motion-to-photon latency can be calculated, with a negligible e
 
 We acknowledge that the entire evaluation process is time-consuming. Therefore, we provide a number of possible suggestions to shorten the evaluation while bringing reasonable impact on the accuracy of the results.
 
-Disclaimer: errors can accumulate, so please use the tricks below at your own risk.
-
 1. Adjust the FPS test time of one app from 5 minutes to 1 minute. During the evaluation we discover that the frame rate and the latency of most apps remain quite stable throughout the 5-minute period, especially on the high-end desktop PC when thermal throttling is less common.
 
 2. When measuring latency, focus on evaluating apps from different categories, and skip those in the same category according to the time constraints. Our evaluation shows that latency usually shows minimal variation among apps of the same category except for livestream apps on QEMU-KVM. 
