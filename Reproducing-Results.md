@@ -31,6 +31,8 @@ To use the tool, please download it [here](https://github.com/andylin-hao/Androi
 
 Additionally, to facilitate data collection and plotting, we made some modifications to AndroidPerf at [AndroidPerfWithLog](https://github.com/VirtualSoC/AndroidPerf), and provided its binary file [here](https://github.com/VirtualSoC/AndroidPerf/releases/download/v0.1/AndroidPerfWithLog.zip) . The usage of `AndroidPerfWithLog.exe` is the same as `AndroidPerf.exe`. Be sure to click the end button after completing the test. After clicking the end button, the program will generate a `xxxperf.txt` file corresponding to the test package name in the directory where it is running, which contains the FPS information recorded during the test.
 
+If you are using *Linux*, you need to use the `AndroidPerfLinux.jar` file included in the [AndroidPerfWithLog](https://github.com/VirtualSoC/AndroidPerf/releases/download/v0.1/AndroidPerfWithLog.zip) archive provided above. Specifically, you should run the command `java -jar AndroidPerfLinux.jar` in that directory, and please ensure that your local Java version is Java 15.
+
 Note: if you do not see anything in the dropdown widgets, please make sure that you have connected to the emulator through adb. You can check your connection with `adb devices`. If still nothing shows up, kill your adb server (`adb kill-server`) and retry.
 
 ![](assets/eval_fps.png)
