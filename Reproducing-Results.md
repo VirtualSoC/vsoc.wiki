@@ -76,6 +76,7 @@ Take latency measurement of a typical camera app for example. Suppose that the u
 In this way, the motion-to-photon latency can be calculated, with a negligible error of up to two frames (`error = 2 / 2000 (s) = 1 (ms)`) introduced by the camera.
 
 ### 4. Trading Accuracy for Simplicity
+
 We acknowledge that the entire evaluation process is time-consuming. Therefore, we provide a number of possible suggestions to shorten the evaluation while bringing reasonable impact on the accuracy of the results.
 
 Disclaimer: errors can accumulate, so please use the tricks below at your own risk.
