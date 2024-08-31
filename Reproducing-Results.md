@@ -17,11 +17,7 @@ In our paper, we run the evaluations on five other mainstream emulators to compa
 
 ### 2. Running the Apps
 
-A total of 50 emerging apps are involved in the evaluation. The complete list of apps is provided in the [Mobile Apps Evaluated](Mobile-Apps-Evaluated) page.
-
-Most apps can be downloaded from the Google Play store bundled with the emulators. In some rare cases, apps might not show up in Google Play. You can instead use [Apkpure](https://apkpure.com/) to download the `.apk` package of the app, and install it via adb: `adb install SOME_PACKAGE_NAME.apk`.
-
-We carefully control the runtime workloads of the apps. If you want to fully replicate the configurations that we use during evaluation, you can follow the guide in the [App Configuration](App-Configuration) page.
+A total of 50 emerging apps are involved in the evaluation. The complete list of apps is provided in the [Mobile Apps Evaluated](Mobile-Apps-Evaluated) page. Please refer to the [App Configuration](App-Configuration) page to install and configure the apps.
 
 ### 3. Measurement Setup
 
