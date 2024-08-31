@@ -71,12 +71,12 @@ To prevent `nginx` from influencing evaluation results, we host the server in a 
 
 After setting up the server, please configure the streaming settings in the livestream app. If the app asks for an RTMP url and a stream key (as shown in the figure below), enter the url as `rtmp://SERVER-IP-ADDRESS/live`, and the stream key to be `123`. You can set other stream keys as well; just make sure to enter the same stream key when [measuring FPS](Reproducing-Results#fps-measurement) later.
 
-![](assets/eval_streamkey_1.png)
+![assets/eval_streamkey_1.png](assets/eval_streamkey_1.png)
 
 If the app does not have a dedicated field for stream key, append the stream key to the RTMP url (e.g., `rtmp://SERVER-IP-ADDRESS/live/123`), as shown in the picture below.
 
-![](assets/eval_streamkey_2.png)
+![assets/eval_streamkey_2.png](assets/eval_streamkey_2.png)
 
 Do not forget to configure the streaming resolution to be `3840×2160` / `Match display` and frame rate to be `60` as well. These options are usually found in the app settings. If the app does not support `3840×2160` on a specific emulator, please use the highest resolution available.
 
-![](assets/eval_livestream_1.png)
+![assets/eval_livestream_1.png](assets/eval_livestream_1.png)

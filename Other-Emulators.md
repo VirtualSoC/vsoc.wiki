@@ -69,13 +69,13 @@ Please follow [Trinity's guide](https://github.com/TrinityEmulator/TrinityEmulat
 
 * When vSoC boots it should show a boot option list. Select the `Debug mode` boot option.
 
-![](assets/eval_qemukvm_1.png)
+![assets/eval_qemukvm_1.png](assets/eval_qemukvm_1.png)
 
 * Press enter and you'll see a terminal-like interface. Type `mount -o remount,rw /mnt` and `vi /mnt/grub/menu.lst`.
 
 * Edit configurations in `vi`. Type `i` to edit, and in the first option list (below the line `title Android-x86 9.0-r2`) insert `video=3840x2160x32`. Then press ESC and type `:wq` to save the configurations.
 
-![](assets/eval_qemukvm_2.png)
+![assets/eval_qemukvm_2.png](assets/eval_qemukvm_2.png)
 
 * Enter `reboot -f` to reboot the system. After entering Android, open the `Terminal Emulator` app built in the system, enter `su` and grant the app superuser privileges. Then, type `wm size 3840x2160`, to have the Android system pick up the resolution changes.
 
@@ -95,15 +95,15 @@ Follow the link: https://www.bluestacks.com/bluestacks-5.html.
 
 After booting the emulator, enter settings. Edit the settings as suggested by the figure below, and reboot afterwards.
 
-![](assets/eval_bluestacks_1.png)
+![assets/eval_bluestacks_1.png](assets/eval_bluestacks_1.png)
 
-![](assets/eval_bluestacks_2.png)
+![assets/eval_bluestacks_2.png](assets/eval_bluestacks_2.png)
 
 #### ADB Connection
 
 First, you need to make sure adb permission has been turned on as shown in the figure below. Then, establish adb connection with the command `adb connect 127.0.0.1:5555`.
 
-![](assets/eval_bluestacks_3.png)
+![assets/eval_bluestacks_3.png](assets/eval_bluestacks_3.png)
 
 ## Trinity
 
@@ -131,12 +131,12 @@ Follow the link: https://en.ldplayer.net/ and download LDPlayer 9 (the newest ve
 
 After booting the emulator, enter settings. Edit the settings as suggested by the figure below, and reboot afterwards.
 
-![](assets/eval_ldplayer_1.png)
+![assets/eval_ldplayer_1.png](assets/eval_ldplayer_1.png)
 
-![](assets/eval_ldplayer_2.png)
+![assets/eval_ldplayer_2.png](assets/eval_ldplayer_2.png)
 
 #### ADB Connection
 
 First, you need to make sure adb permission has been turned on as shown in the figure below. Then, establish adb connection with the command `adb connect 127.0.0.1:5555`.
 
-![](assets/eval_ldplayer_3.png)
+![assets/eval_ldplayer_3.png](assets/eval_ldplayer_3.png)

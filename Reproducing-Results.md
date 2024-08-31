@@ -37,7 +37,7 @@ If you are using *Linux*, you need to use the `AndroidPerfLinux.jar` file includ
 
 Note: if you do not see anything in the dropdown widgets, please make sure that you have connected to the emulator through adb. You can check your connection with `adb devices`. If still nothing shows up, kill your adb server (`adb kill-server`) and retry.
 
-![](assets/eval_fps.png)
+![assets/eval_fps.png](assets/eval_fps.png)
 
 FPS measurement of livestream apps is a little different, because the FPS of the livestream video feed is different from the FPS of the app.
 When measuring app FPS, we only take the frame rate of the *foreground* app window into account. When livestream apps stream in the *background*, it has no foreground window (so the app FPS is 0), but the video stream is still continuously feed to the RTMP server (so the video FPS is non-zero).
@@ -53,7 +53,7 @@ When the livestream server is running and the app is streaming, you can use the 
 
 The FPS will be printed on the terminal in red. Note that the `time` field in the log is relative time (used by `ffplay` internally).
 
-![](assets/eval_livestream_ffmpeg.png)
+![assets/eval_livestream_ffmpeg.png](assets/eval_livestream_ffmpeg.png)
 
 #### Latency measurement
 
@@ -63,7 +63,7 @@ Note: considering that professional high-speed cameras can be expensive, you can
 
 To ease recognition of user actions, for camera and AR apps, we use flashlights to produce sudden luminance changes on camera streams. For livestream apps, we flash the screen contents of the emulators using the built-in developer tools of Android. More concretely, please enable developer options following the [official Android guide](https://developer.android.com/studio/debug/dev-options#enable), scroll down the option list and find `Window animation scale`, `Transition animation scale`, and `Animator duration scale`. Set all the three options to `off`, and every UI change of the Android system will be sudden and easy to recognize.
 
-![](assets/eval_dev_tools.png)
+![assets/eval_dev_tools.png](assets/eval_dev_tools.png)
 
 For each app, we record 10 of such user interactions and compute the average latency.
 
