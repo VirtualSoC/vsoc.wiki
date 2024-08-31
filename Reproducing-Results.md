@@ -23,13 +23,17 @@ A total of 50 emerging apps are involved in the evaluation. The complete list of
 
 To allow for precise reproduction, the measurement of app performance is carried out with rigorness.
 
+To faithfully show the true performance of the apps, the FPS/latency are only measured during video playback / camera streaming / AR streaming / livestreams. We do not measure FPS/latency in static app UIs (e.g., main menu).
+
 #### FPS measurement
 
 FPS measurement of the apps (except livestream apps) are done with [AndroidPerf](https://github.com/andylin-hao/AndroidPerf), a Android profiling tool that parses FPS data by using the `dumpsys` command available from the adb shell. We use `AndroidPerf` instead of other tools (e.g., `PerfDog` or `Solopi`), because it can reliably show FPS in apps with multiple rendering surfaces, which AR apps usually do.
 
 To use the tool, please download it [here](https://github.com/andylin-hao/AndroidPerf/releases/download/AndroidPerf-Release/AndroidPerf_Win.zip) and unzip it. Click `AndroidPerf.exe` to start the profiler. As shown in the figure below, please select the emulator in the first dropdown widget, and select the target app in the second dropdown widget. Click `Start` at the bottom to begin measuring.
 
-Additionally, to facilitate data collection and plotting, we made some modifications to AndroidPerf at [AndroidPerfWithLog](https://github.com/VirtualSoC/AndroidPerf), and provided its binary file [here](https://github.com/VirtualSoC/AndroidPerf/releases/download/v0.1/AndroidPerfWithLog.zip) . The usage of `AndroidPerfWithLog.exe` is the same as `AndroidPerf.exe`. Be sure to click the end button after completing the test. After clicking the end button, the program will generate a `xxxperf.txt` file corresponding to the test package name in the directory where it is running, which contains the FPS information recorded during the test.
+Additionally, to facilitate data collection and plotting, we made some modifications to AndroidPerf at [AndroidPerfWithLog](https://github.com/VirtualSoC/AndroidPerf), and provided its binary file [here](https://github.com/VirtualSoC/AndroidPerf/releases/download/v0.1/AndroidPerfWithLog.zip) . The usage of `AndroidPerfWithLog.exe` is the same as `AndroidPerf.exe`. Be sure to click the end button after completing the test. 
+
+After clicking the end button, the program will generate a `PACKAGENAME_perf.txt` file corresponding to the app package name in the current working directory, which contains the FPS information recorded during the test.
 
 If you are using *Linux*, you need to use the `AndroidPerfLinux.jar` file included in the [AndroidPerfWithLog](https://github.com/VirtualSoC/AndroidPerf/releases/download/v0.1/AndroidPerfWithLog.zip) archive provided above. Specifically, you should run the command `java -jar AndroidPerfLinux.jar` in that directory, and please ensure that your local Java version is Java 15.
 
@@ -63,8 +67,19 @@ To ease recognition of user actions, for camera and AR apps, we use flashlights 
 
 ![](assets/eval_dev_tools.png)
 
+For each app, we record 10 of such user interactions and compute the average latency.
+
 For the recorded videos, we examine the frames to recognize the timestamp when the user action happens, as well as the timestamp when the corresponding response of the action manifests. We use `Adobe Premiere Pro 2024` for frame examination, but any video player/editor that supports frame-by-frame playback (e.g., `Potplayer` and `VLC`) should work fine.
 
 Take latency measurement of a typical camera app for example. Suppose that the user turns on the flashlight at frame `X`, and the action is reflected in the emulator screen at frame `Y`. Then the latency of the camera app is `latency = (Y - X) / 2000 (s) = (Y - X) / 2 (ms)` (substitute `2000` with the frame rate of your camera).
 
 In this way, the motion-to-photon latency can be calculated, with a negligible error of up to two frames (`error = 2 / 2000 (s) = 1 (ms)`) introduced by the camera.
+
+### 4. Trading Accuracy for Simplicity
+We acknowledge that the entire evaluation process is time-consuming. Therefore, we provide a number of possible suggestions to shorten the evaluation while bringing reasonable impact on the accuracy of the results.
+
+Disclaimer: errors can accumulate, so please use the tricks below at your own risk.
+
+1. Adjust the FPS test time of one app from 5 minutes to 1 minute. During the evaluation we discover that the frame rate and the latency of most apps remain quite stable throughout the 5-minute period, especially on the high-end desktop PC when thermal throttling is less common.
+
+2. When measuring latency, focus on evaluating apps from different categories, and skip those in the same category according to the time constraints. Our evaluation shows that latency usually shows minimal variation among apps of the same category except for livestream apps on QEMU-KVM. 
