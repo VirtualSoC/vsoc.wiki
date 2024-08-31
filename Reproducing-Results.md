@@ -39,8 +39,8 @@ Note: if you do not see anything in the dropdown widgets, please make sure that 
 
 ![](assets/eval_fps.png)
 
-FPS measurement of livestream apps is a little different, because the frame rate of the livestream video feed is different from the FPS of the app.
-When measuring app FPS, we only take the frame rate of the *foreground* app window into account. When livestream apps stream in the *background*, it has no foreground window (so the FPS is 0), but the video stream is still continuously feed to the RTMP server.
+FPS measurement of livestream apps is a little different, because the FPS of the livestream video feed is different from the FPS of the app.
+When measuring app FPS, we only take the frame rate of the *foreground* app window into account. When livestream apps stream in the *background*, it has no foreground window (so the app FPS is 0), but the video stream is still continuously feed to the RTMP server (so the video FPS is non-zero).
 
 We measure the FPS of the video feed by using an [instrumented version](https://github.com/VirtualSoC/FFmpeg) of `ffmpeg` to play the stream and record the number of frames played. You can download the prebuilt binary [here](https://github.com/VirtualSoC/FFmpeg/releases/download/perf-release/ffplay_win_amd64.zip) for windows or [here](https://github.com/VirtualSoC/FFmpeg/releases/download/perf-release/ffplay_linux_amd64.zip) for Linux, on the server machine. Unpack the zip, and you will find the `ffplay` executable in the `ffplay` directory.
 
