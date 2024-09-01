@@ -33,3 +33,13 @@ The above setup allows you to reproduce 40 of the 50 apps we evaluate. Further, 
 * Memory: 32 GB RAM (DDR4 3200 MHz)
 * Display: 1920×1080
 * 1GbE wired connection to the high-end/middle-end PC
+
+#### Our Machines
+
+Unfortunately, the evaluation machines are owned by DevEco Studio, the mobile IDE partner we collaborate with, and due to their company regulations, we cannot provide external access to these machines.
+
+However, we offer access to one of our own dual-boot machines, whose hardware configuration resembles that of the evaluation machines. The primary difference is that only a Full-HD 30 FPS USB camera is available right now, which can affect the FPS results for camera/AR apps (their FPS will be capped at 30).
+
+We are currently configuring the emulators as well as arranging for remote access.
+
+We will complete the setup in approximately two days.
