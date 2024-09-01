@@ -33,7 +33,7 @@ Note: for AR apps, since the Google ARCore framework is not supported on most em
 | 6  | VR Player for VR videos - 3D | com.vrplayer.vrapp.vrvideos |
 | 7  | VR 360 Player | com.vrplayer.bestvrvideos |
 | 8  | VR Player | com.vrplayer.vrvideoplayer |
-| 9  | VR Media Player | com.rplayer.wrvideo.virtualreality.panorama.vr360 |
+| 9  | VR Player VR Videos and 360 | com.vrplayer.videoplayer360 |
 | 10 | 3D VR Video Player HD | com.goshi.vr.video.player.hd |
 
 
@@ -63,7 +63,7 @@ Note: for AR apps, since the Google ARCore framework is not supported on most em
 | 4    | Google Lens | com.google.android.googlequicksearchbox |
 | 5    | AR Drawing: Sketch & Paint | ar.drawing.sketch.paint.trace.draw.picture.paper |
 | 6    | CalcaApp | com.apliarte.calcaapp |
-| 7    | AR Drawer Pro | com.ardashgdi.drawerprohughd |
+| 7    | AR Drawing Realistic Face | com.newdevapps.drawrealisticface |
 | 8    | AR Draw Sketch | ar.drawing.sketch.paint.tool |
 | 9    | AR Drawing | com.draw.sketch.ardrawing.trace.anime.paint |
 | 10   | AR Drawing - Trace to Sketch | com.osdifa.ardrawing |
