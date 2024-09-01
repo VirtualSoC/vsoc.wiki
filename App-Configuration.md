@@ -7,7 +7,7 @@ A total of 50 emerging apps are involved in the evaluation. To ease reproduction
 2. If you want to use the video resources below (in the [UHD video and 360 video](#uhd-video-and-360-video) section), you can create a `videos` directory in the root directory of the package and download the videos into it.
 3. Ensure that the target emulator is running and the `adb` connections have been set up.
 4. Run `python3 prepare_apps.py` in the root directory of the package. The apps and the (optional) videos will be automatically installed.
-5. If you encounter errors during installation, you can restart adb with `adb kill-server`, reboot the emulator and try again. If the error persists, please manually install the apps/videos using the `adb install APP_PACKAGE_NAME.apk` or `adb push PATH_TO_VIDEO /sdcard/` command.
+5. If you encounter errors during installation, you can restart adb with `adb kill-server`, reboot the emulator and try again. If the error persists, please manually install the apps/videos using the `adb install PATH_TO_APK` or `adb push PATH_TO_VIDEO /sdcard/` command.
 
 Alternatively, the apps can be downloaded from the Google Play store bundled with the emulators. In some rare cases, apps might not show up in Google Play. You can instead use [Apkpure](https://apkpure.com/) to download the `.apk` package of the app, and manually install it via adb: `adb install APP_PACKAGE_NAME.apk`.
 
