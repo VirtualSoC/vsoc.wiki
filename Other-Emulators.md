@@ -30,7 +30,7 @@ sudo apt install ninja-build libsdl2-dev libpixman-1-dev libvirglrenderer-dev li
 git clone https://gitlab.com/qemu-project/qemu.git
 cd qemu
 git checkout stable-7.2
-git submodule update --recursive
+git submodule update --init --recursive
 ./configure --target-list=x86_64-softmmu
 make -j$(nproc)
 sudo make install
