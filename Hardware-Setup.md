@@ -40,6 +40,9 @@ Unfortunately, the evaluation machines are owned by DevEco Studio, the mobile ID
 
 However, we offer access to one of our own dual-boot machines, whose hardware configuration resembles that of the evaluation machines. The primary difference is that only a Full-HD 30 FPS USB camera is available right now, which can affect the FPS results for camera/AR apps (their FPS will be capped at 30).
 
-We are currently configuring the emulators as well as arranging for remote access.
+Currently, the machine can be remote accessed using [Anydesk](https://anydesk.com/en), a cross-platform remote desktop application. After downloading and opening the software, please enter `571006692` in the top bar and enter `cloud203` as the password.
 
-We will complete the setup in approximately two days.
+We are still configuring the emulators.
+
+Note: right now the machine needs to be manually rebooted by us to switch operating systems (between Windows/Ubuntu).
+
