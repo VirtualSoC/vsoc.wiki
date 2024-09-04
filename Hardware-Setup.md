@@ -44,5 +44,6 @@ Currently, the machine can be remote accessed using [Anydesk](https://anydesk.co
 
 We are still configuring the emulators.
 
-Note: right now the machine needs to be manually rebooted by us to switch operating systems (between Windows/Ubuntu).
+If you encounter any issues, please contact us via [email](mailto:jx.qiu@outlook.com).
 
+Note: right now the machine needs to be manually rebooted by us to switch operating systems (between Windows/Ubuntu).
