@@ -42,8 +42,6 @@ However, we offer access to one of our own dual-boot machines, whose hardware co
 
 Currently, the machine can be remote accessed using [Anydesk](https://anydesk.com/en), a cross-platform remote desktop application. After downloading and opening the software, please enter `571006692` in the top bar and enter `cloud203` as the password.
 
-We are still configuring the emulators.
-
 If you encounter any issues, please contact us via [email](mailto:jx.qiu@outlook.com).
 
 Note: right now the machine needs to be manually rebooted by us to switch operating systems (between Windows/Ubuntu).

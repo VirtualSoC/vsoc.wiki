@@ -25,6 +25,8 @@ To allow for precise reproduction, the measurement of app performance is carried
 
 To faithfully show the true performance of the apps, the FPS/latency are only measured during video playback / camera streaming / AR streaming / livestreams. We do not measure FPS/latency in static app UIs (e.g., main menu).
 
+If you encounter any problems in the measurement, please consult [Troubleshooting](#5-troubleshooting). If it does not help, please consider opening a Github issue.
+
 #### FPS measurement
 
 FPS measurement of the apps (except livestream apps) are done with [AndroidPerf](https://github.com/andylin-hao/AndroidPerf), a Android profiling tool that parses FPS data by using the `dumpsys` command available from the adb shell. We use `AndroidPerf` instead of other tools (e.g., `PerfDog` or `Solopi`), because it can reliably show FPS in apps with multiple rendering surfaces, which AR apps usually do.
@@ -80,3 +82,25 @@ We acknowledge that the entire evaluation process is time-consuming. Therefore, 
 1. Adjust the FPS test time of one app from 5 minutes to 1 minute. During the evaluation we discover that the frame rate and the latency of most apps remain quite stable throughout the 5-minute period, especially on the high-end desktop PC when thermal throttling is less common.
 
 2. When measuring latency, focus on evaluating apps from different categories, and skip those in the same category according to the time constraints. Our evaluation shows that latency usually shows minimal variation among apps of the same category except for livestream apps on QEMU-KVM. 
+
+### 5. Troubleshooting
+
+> Opening camera apps leads to a segmentation fault of the emulator. 
+
+This can happen if you are running vSoC on Intel GPUs. You can double-check the GPU vSoC is using in [Hardware Setup](Hardware-Setup).
+
+If you are using an NVIDIA GPU and vSoC still crashes, please open a Github issue.
+
+> When I am using cameras in vSoC, camera images are stretched.
+
+That is expected behavior because most desktop cameras stream at 16:9, while in mobile systems the default aspect ratio is 4:3. Therefore, distortions will happen if the app does not handle 16:9 streams well. We are considering to add automatic cropping to 16:9 camera streams for better compatibility. 
+
+> Camera apps became unresponsive as soon as I touched the shutter button.
+
+Right now, snapshot and recording functionalities are not fully implemented, so triggering shutter buttons will lead to undefined behavior. For the evaluation you can focus on the preview, since FPS/latency does not make sense in snapshots.
+
+> When livestreaming, the livestream video feed is upside down. What happened?
+
+We are aware of the issue, and right now we think it is caused by how Android handles textures. We are working towards a fix.
+
+It seems a convention in Android to draw textures upside-down and flip it again in the display, so that the final displayed image is correct. Nevertheless, Android does not flip the textures in streaming, so we have to flip them by ourselves.
