@@ -34,14 +34,3 @@ The above setup allows you to reproduce 40 of the 50 apps we evaluate. Further, 
 * Display: 1920×1080
 * 1GbE wired connection to the high-end/middle-end PC
 
-#### Our Machines
-
-Unfortunately, the evaluation machines are owned by DevEco Studio, the mobile IDE partner we collaborate with, and due to their company regulations, we cannot provide external access to these machines.
-
-However, we offer access to one of our own dual-boot machines, whose hardware configuration resembles that of the evaluation machines. The primary difference is that only a Full-HD 30 FPS USB camera is available right now, which can affect the FPS results for camera/AR apps (their FPS will be capped at 30).
-
-Currently, the machine can be remote accessed using [Anydesk](https://anydesk.com/en), a cross-platform remote desktop application. After downloading and opening the software, please enter `571006692` in the top bar and enter `cloud203` as the password.
-
-If you encounter any issues, please contact us via [email](mailto:jx.qiu@outlook.com).
-
-Note: right now the machine needs to be manually rebooted by us to switch operating systems (between Windows/Ubuntu).
