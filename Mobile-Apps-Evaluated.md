@@ -98,8 +98,7 @@ Note: for AR apps, since the Google ARCore framework is not supported on most em
 | 11  | LinkedIn | com.linkedin.android |
 | 12  | McDonald's | com.mcdonalds.app |
 | 13  | Bing | com.microsoft.bing |
-| 14    | Microsoft 365 (Office)
- | com.microsoft.office.officehubrow |
+| 14    | Microsoft 365 (Office) | com.microsoft.office.officehubrow |
 | 15    | Oxford Dictionary | com.mobisystems.msdict.embedded.wireless.oxford.dictionaryofenglish |
 | 16    | Netflix | com.netflix.mediaclient |
 | 17    | Pinterest | com.pinterest |
