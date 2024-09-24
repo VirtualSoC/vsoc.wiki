@@ -3,7 +3,7 @@
 
 A total of 50 emerging apps are involved in the evaluation. To ease reproductions, we have assembled an archive that contains all the app packages involved in the evaluation. 
 
-1. Please download and decompress the package [here](https://github.com/VirtualSoC/vsoc-figures/releases/download/apps-evaluated/apps_evaluated.zip).
+1. Please download and decompress the package [here](https://drive.google.com/drive/folders/1Mrpatjz7XpndXlqhxWlAUcICV3JXIRuK?usp=sharing).
 2. If you want to use the video resources below (in the [UHD video and 360 video](#uhd-video-and-360-video) section), you can create a `videos` directory in the root directory of the package and download the videos into it.
 3. Ensure that the target emulator is running and the `adb` connections have been set up.
 4. Run `python3 prepare_apps.py` in the root directory of the package. The apps and the (optional) videos will be automatically installed.

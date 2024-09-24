@@ -17,9 +17,9 @@ In our paper, we run the evaluations on five other mainstream emulators to compa
 
 ### 2. Running the Apps
 
-A total of 50 emerging apps are involved in the evaluation. The complete list of apps is provided in the [Mobile Apps Evaluated](Mobile-Apps-Evaluated) page. Please refer to the [App Configuration](App-Configuration) page to install and configure the apps.
+A total of 50 emerging apps as well as top-25 popular Android apps are involved in the evaluation. The complete list of apps is provided in the [Mobile Apps Evaluated](Mobile-Apps-Evaluated) page. Please refer to the [App Configuration](App-Configuration) page to install and configure the apps.
 
-### 3. Measurement Setup
+### 3. Measurement Setup (emerging apps)
 
 To allow for precise reproduction, the measurement of app performance is carried out with rigorness.
 
@@ -75,7 +75,18 @@ Take latency measurement of a typical camera app for example. Suppose that the u
 
 In this way, the motion-to-photon latency can be calculated, with a negligible error of up to two frames (`error = 2 / 2000 (s) = 1 (ms)`) introduced by the camera.
 
-### 4. Trading Accuracy for Simplicity
+### 4. Measurement Setup (top popular apps)
+
+Measuring the FPS of top popular apps are much easier than emerging apps because we do not have to limit the measurement among video playback / camera streaming / AR streaming / livestreams. Therefore, most of the steps can be automated.
+
+We have written a script that automatically measures and records the FPS of the apps to ease your reproduction. 
+
+1. To begin with, please ensure that you have established an adb connection with the emulator.
+2. Please extract the script `auto_collect_normal_app_fps.py` from the app package you downloaded in [App Configuration](App-Configuration#installing-the-apps) and execute `python3 auto_collect_normal_app_fps.py`. Enter the name of your current emulator (`vSoC`, `GAE`, `Trinity`, `LD`, `BS`) according to the prompt.
+3. Please wait until the measurement completes. It typically takes ~2 hours to complete for each emulator.
+4. Please extract the script `calc_normal_fps_from_file.py` from the app package in step 2 and execute `python3 calc_normal_fps_from_file.py` to obtain the average FPS of each emulator. The script will also plot a quick figure for your reference.
+
+### 5. Trading Accuracy for Simplicity
 
 We acknowledge that the entire evaluation process is time-consuming. Therefore, we provide a number of possible suggestions to shorten the evaluation while bringing reasonable impact on the accuracy of the results.
 
@@ -83,7 +94,7 @@ We acknowledge that the entire evaluation process is time-consuming. Therefore, 
 
 2. When measuring latency, focus on evaluating apps from different categories, and skip those in the same category according to the time constraints. Our evaluation shows that latency usually shows minimal variation among apps of the same category except for livestream apps on QEMU-KVM. 
 
-### 5. Troubleshooting
+### 6. Troubleshooting
 
 > Opening camera apps leads to a segmentation fault of the emulator. 
 
