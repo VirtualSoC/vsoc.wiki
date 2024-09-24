@@ -8,3 +8,4 @@
 * [Other Emulators Used](Other-Emulators)
 * [Mobile Apps Evaluated](Mobile-Apps-Evaluated)
 * [App Configuration](App-Configuration)
+* [Qualitative Study](Qualitative-Study)
