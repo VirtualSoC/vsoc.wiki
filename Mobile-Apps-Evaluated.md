@@ -1,9 +1,7 @@
 
-Since vSoC focus on the usage of shared memory
-among mobile SoC devices, we choose five types (10 apps each) of emerging apps that involve frequent processing between SoC devices. For each category, we choose the top-10 apps from Google Play (as of Mar. 2024) listed below.
+We choose five types (10 apps each) of emerging apps that involve frequent processing between SoC devices, and top-25 popular Android apps. For each category, we choose the top apps from Google Play (as of Mar. 2024) listed below.
 
 Note: for AR apps, since the Google ARCore framework is not supported on most emulators, we select the top-10 apps that can run without Google ARCore. For livestream apps, we select the top-10 apps that support streaming over local area networks to minimize the impact of network instabilities on the results.
-
 
 ### UHD Video
 
@@ -83,3 +81,33 @@ Note: for AR apps, since the Google ARCore framework is not supported on most em
 | 9    | Live Streamer | com.avermedia.screenstreamer |
 | 10   | Lily Live | com.allstar.lily.live |
 
+## Top-25 Popular Apps
+
+| ID | App Name | Package Name |
+| -- | -------- | ------------ |
+| 1  | Booking.com | com.booking |
+| 2  | Duolingo | com.duolingo |
+| 3  | Facebook | com.facebook.katana |
+| 4    | Google News | com.google.android.apps.magazines |
+| 5    | Google Maps | com.google.android.apps.maps |
+| 6    | Google Pay | com.google.android.apps.nbu.paisa.user |
+| 7    | Google Photos | com.google.android.apps.photos |
+| 8    | Google Translate | com.google.android.apps.translate |
+| 9    | YouTube Music | com.google.android.apps.youtube.music |
+| 10   | Youtube | com.google.android.youtube |
+| 11  | LinkedIn | com.linkedin.android |
+| 12  | McDonald's | com.mcdonalds.app |
+| 13  | Bing | com.microsoft.bing |
+| 14    | Microsoft 365 (Office)
+ | com.microsoft.office.officehubrow |
+| 15    | Oxford Dictionary | com.mobisystems.msdict.embedded.wireless.oxford.dictionaryofenglish |
+| 16    | Netflix | com.netflix.mediaclient |
+| 17    | Pinterest | com.pinterest |
+| 18    | Skype | com.skype.raider |
+| 19    | Snapchat | com.snapchat.android |
+| 20   | Walmart | com.walmart.android |
+| 21  | SHEIN | com.zzkko |
+| 22  | Flipboard | flipboard.app |
+| 23  | Twitch | tv.twitch.android.app |
+| 24    | Adobe Acrobat Reader | com.adobe.reader |
+| 25    | Prime Video | com.amazon.amazonvideo.livingroom |
