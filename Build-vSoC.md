@@ -66,34 +66,20 @@ make install -j$(nproc)
 cd ..
 ```
 
-5. When the build completes, extract the guest image. We haven't set up a separate Linux image package yet, so we extract the image from the Windows binary for now. You can choose either the Android image or the OpenHarmony image.
+5. When the build completes, download and extract the MCon Android guest image. The archive expands into `img/bliss/`, which is the guest-image directory used by the MCon artifact scripts.
 
 ```bash
-# Android image
-wget https://github.com/VirtualSoC/vsoc/releases/download/beta-2408/vsoc_android_win_amd64.zip
-unzip vsoc_android_win_amd64.zip img/*
-```
-
-```bash
-# OpenHarmony image
-wget https://github.com/VirtualSoC/vsoc/releases/download/beta-2408/vsoc_ohos_win_amd64.zip
-unzip vsoc_ohos_win_amd64.zip img/*
+wget https://github.com/VirtualSoC/vsoc/releases/download/beta-2607/mcon_guest_img_20260714.zip
+echo "ab31f8543f5fbb4260a6849c5ddfbe0b7e464e994d1a24384f00e6d82fc29936  mcon_guest_img_20260714.zip" | sha256sum -c -
+unzip mcon_guest_img_20260714.zip 'img/bliss/*'
 ```
 
 6. Start vSoC with KVM acceleration. The `LD_LIBRARY_PATH` export lets `qemu-system-x86_64` find the `glfw`/`cimgui` libraries built in step 3.
 
 ```bash
-# Android
 export LD_LIBRARY_PATH="$BASE_DIR/lib/"
 cd bin
-./qemu-system-x86_64 -accel kvm -cpu host -m 8192 -smp 8 -machine usb=on -device usb-kbd -device usb-tablet -device intel-hda -device hda-duplex -netdev user,id=cell -device virtio-net-pci,netdev=cell -netdev user,id=wlan -device virtio-net-pci,netdev=wlan -kernel ../img/kernel -append "nokaslr no_timer_check console=ttyS0 RAMDISK=vdb DATA=vdc quiet" -initrd ../img/initrd.img -drive index=0,if=virtio,id=system,file=../img/system.img,format=raw -drive index=1,if=virtio,id=ramdisk,file=../img/ramdisk.img,format=raw -drive index=2,if=virtio,id=userdata,file=../img/userdata.qcow2,format=qcow2 -device teleport,display_width=3840,display_height=2160
-```
-
-```bash
-# OpenHarmony
-export LD_LIBRARY_PATH="$BASE_DIR/lib/"
-cd bin
-./qemu-system-x86_64 -accel kvm -cpu host -m 8192 -smp 8 -drive if=none,file=../img/updater.img,format=raw,id=updater,index=0 -device virtio-blk-pci,drive=updater -drive if=none,file=../img/system.img,format=raw,id=system,index=1 -device virtio-blk-pci,drive=system -drive if=none,file=../img/vendor.img,format=raw,id=vendor,index=2 -device virtio-blk-pci,drive=vendor -drive if=none,file=../img/userdata.img,format=raw,id=userdata,index=3 -device virtio-blk-pci,drive=userdata -kernel ../img/bzImage -initrd ../img/ramdisk.img -append "nokaslr earlycon=pl011,0x9000000 no_timer_check console=ttyS0,115200 init=/bin/init debug hardware=qemu default_boot_device=a003e00.virtio_mmio ohos.required_mount.system=/dev/block/vdb@/usr@ext4@ro,barrier=1@wait,required ohos.required_mount.vendor=/dev/block/vdc@/vendor@ext4@ro,barrier=1@wait,required ohos.required_mount.data=/dev/block/vdd@/data@ext4@nosuid,nodev,noatime,barrier=1,data=ordered,noauto_da_alloc@wait,reservedsize=104857600,required" -device intel-hda -device hda-duplex -netdev user,id=cell -device virtio-net-pci,netdev=cell -netdev user,id=wlan -device virtio-net-pci,netdev=wlan -device teleport,window_width=540,window_height=960,keep_window_scale=on,display_width=720,display_height=1280,phy_width=1080,phy_height=1920 -L pc-bios > ../log.txt 2>&1
+./qemu-system-x86_64 -accel kvm -cpu host -m 8192 -smp 8 -machine usb=on -device usb-kbd -device usb-tablet -device intel-hda -device hda-duplex -netdev user,id=cell -device virtio-net-pci,netdev=cell -netdev user,id=wlan -device virtio-net-pci,netdev=wlan -kernel ../img/bliss/kernel -append "nokaslr no_timer_check syscall_hardening=off root=/dev/ram0 androidboot.hardware=redroid androidboot.fstab_suffix=redroid androidboot.selinux=permissive console=ttyS0" -initrd ../img/bliss/ramdisk.img -drive index=0,if=virtio,id=system,file=../img/bliss/system.img,format=raw,readonly=on -drive index=1,if=virtio,id=vendor,file=../img/bliss/vendor.img,format=raw,readonly=on -drive index=2,if=virtio,id=userdata,file=../img/bliss/userdata.qcow2,format=qcow2 -device teleport,display_width=3840,display_height=2160
 ```
 
 ## Windows
