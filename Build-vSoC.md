@@ -25,18 +25,18 @@ sudo usermod -aG kvm $USER
 2. Choose a working directory (referenced as `$BASE_DIR` below) and pull down the source code of vSoC along with its submodules:
 
 ```bash
-export BASE_DIR=`pwd`
-git clone https://github.com/VirtualSoC/vsoc.git -b vsoc
-cd vsoc
+export BASE_DIR=/path/to/workspace
+mkdir -p "$BASE_DIR" "$BASE_DIR/src" "$BASE_DIR/lib"
+cd "$BASE_DIR"
+git clone https://github.com/VirtualSoC/vsoc.git -b vsoc "$BASE_DIR/src/vsoc"
+cd "$BASE_DIR/src/vsoc"
 git submodule update --init --recursive
-cd ..
+cd "$BASE_DIR"
 ```
 
 3. Build the external dependencies. Unlike Windows and macOS, we do not ship prebuilt Linux binaries for [`glfw`](https://github.com/glfw/glfw) and [`cimgui`](https://github.com/cimgui/cimgui), so build them from source and install them into `$BASE_DIR`. Use the exact versions below: vSoC links against cimgui built with Dear ImGui 1.89.5, and mainline GLFW 3.4 (which provides `glfwGetPlatform`, required by that cimgui).
 
 ```bash
-mkdir -p $BASE_DIR/src $BASE_DIR/lib
-
 # GLFW (mainline 3.4)
 git clone -b 3.4 --depth 1 https://github.com/glfw/glfw.git $BASE_DIR/src/glfw
 cmake -S $BASE_DIR/src/glfw -B $BASE_DIR/obj/glfw -G Ninja -DCMAKE_INSTALL_PREFIX="$BASE_DIR" -DBUILD_SHARED_LIBS=ON
@@ -60,26 +60,28 @@ export LIBRARY_PATH="$BASE_DIR/lib/"
 export LD_LIBRARY_PATH="$BASE_DIR/lib/"
 export PKG_CONFIG_PATH="$BASE_DIR/lib/pkgconfig/"
 
-cd vsoc
+cd src/vsoc
 ./configure --extra-cflags="-I$BASE_DIR/include" --extra-ldflags="-L$BASE_DIR/lib" --prefix="$BASE_DIR" --bindir="$BASE_DIR/bin" --enable-kvm --disable-gtk --enable-sdl --target-list=x86_64-softmmu --disable-werror
 make install -j$(nproc)
-cd ..
+cd "$BASE_DIR"
 ```
 
-5. When the build completes, download and extract the MCon Android guest image. The archive expands into `img/bliss/`, which is the guest-image directory used by the MCon artifact scripts.
+5. When the build completes, download and extract the MCon Android guest image into the canonical `$BASE_DIR/img/vsoc/` directory. The archive stores its files under the legacy internal path `img/bliss/`; `unzip -j` strips that path during extraction.
 
 ```bash
+cd "$BASE_DIR"
 wget https://github.com/VirtualSoC/vsoc/releases/download/beta-2607/mcon_guest_img_20260714.zip
 echo "ab31f8543f5fbb4260a6849c5ddfbe0b7e464e994d1a24384f00e6d82fc29936  mcon_guest_img_20260714.zip" | sha256sum -c -
-unzip mcon_guest_img_20260714.zip 'img/bliss/*'
+mkdir -p "$BASE_DIR/img/vsoc"
+unzip -j mcon_guest_img_20260714.zip 'img/bliss/*' -d "$BASE_DIR/img/vsoc"
 ```
 
 6. Start vSoC with KVM acceleration. The `LD_LIBRARY_PATH` export lets `qemu-system-x86_64` find the `glfw`/`cimgui` libraries built in step 3.
 
 ```bash
 export LD_LIBRARY_PATH="$BASE_DIR/lib/"
-cd bin
-./qemu-system-x86_64 -accel kvm -cpu host -m 8192 -smp 8 -machine usb=on -device usb-kbd -device usb-tablet -device intel-hda -device hda-duplex -netdev user,id=cell -device virtio-net-pci,netdev=cell -netdev user,id=wlan -device virtio-net-pci,netdev=wlan -kernel ../img/bliss/kernel -append "nokaslr no_timer_check syscall_hardening=off root=/dev/ram0 androidboot.hardware=redroid androidboot.fstab_suffix=redroid androidboot.selinux=permissive console=ttyS0" -initrd ../img/bliss/ramdisk.img -drive index=0,if=virtio,id=system,file=../img/bliss/system.img,format=raw,readonly=on -drive index=1,if=virtio,id=vendor,file=../img/bliss/vendor.img,format=raw,readonly=on -drive index=2,if=virtio,id=userdata,file=../img/bliss/userdata.qcow2,format=qcow2 -device teleport,display_width=3840,display_height=2160
+cd "$BASE_DIR/bin"
+./qemu-system-x86_64 -accel kvm -cpu host -m 8192 -smp 8 -machine usb=on -device usb-kbd -device usb-tablet -device intel-hda -device hda-duplex -netdev user,id=cell -device virtio-net-pci,netdev=cell -netdev user,id=wlan -device virtio-net-pci,netdev=wlan -kernel ../img/vsoc/kernel -append "nokaslr no_timer_check syscall_hardening=off root=/dev/ram0 androidboot.hardware=redroid androidboot.fstab_suffix=redroid androidboot.selinux=permissive console=ttyS0" -initrd ../img/vsoc/ramdisk.img -drive index=0,if=virtio,id=system,file=../img/vsoc/system.img,format=raw,readonly=on -drive index=1,if=virtio,id=vendor,file=../img/vsoc/vendor.img,format=raw,readonly=on -drive index=2,if=virtio,id=userdata,file=../img/vsoc/userdata.qcow2,format=qcow2 -device teleport,display_width=3840,display_height=2160
 ```
 
 ## Windows
